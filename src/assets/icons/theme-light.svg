@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="sunTitle sunDesc">
+  <title id="sunTitle">Chinoiserie Blue-and-White Porcelain Sun Icon</title>
+  <desc id="sunDesc">A clean, radiant sun icon styled in cobalt blue-and-white porcelain with alternating sunbeams and a subtle floral core.</desc>
+
+  <defs>
+    <!-- Soft Porcelain & Warm Sunlit Core Gradient -->
+    <radialGradient id="sunCore" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="65%" stop-color="#F2EBD9" />
+      <stop offset="100%" stop-color="#D6E3F0" />
+    </radialGradient>
+
+    <!-- Cobalt Glaze Gradient for Primary Rays -->
+    <linearGradient id="cobaltRay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2B5B94" />
+      <stop offset="100%" stop-color="#13335C" />
+    </linearGradient>
+
+    <!-- Subtle Soft Watercolor Halo -->
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="38%" stop-color="#2B5B94" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#2B5B94" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Primary Tapered Sun Ray (8 Cardinal/Ordinal Points) -->
+    <g id="primary-sunbeam">
+      <path d="M128 14 L135 58 L121 58 Z" fill="url(#cobaltRay)" stroke="#102747" stroke-width="1.5" stroke-linejoin="round" />
+      <line x1="128" y1="26" x2="128" y2="54" stroke="#FAF6EE" stroke-width="1.4" stroke-linecap="round" />
+    </g>
+
+    <!-- Secondary Flame-Curved Sun Ray (8 Intercardinal Points) -->
+    <g id="secondary-sunbeam">
+      <path d="M128 28 C131 40, 132 49, 131 60 L125 60 C124 49, 125 40, 128 28 Z" fill="#FAF6EE" stroke="#163763" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="128" cy="21" r="2.2" fill="#1E487A" />
+    </g>
+  </defs>
+
+  <!-- Ambient Watercolor Glow -->
+  <circle cx="128" cy="128" r="118" fill="url(#sunHalo)" />
+
+  <!-- Secondary Intercardinal Sunbeams -->
+  <g>
+    <use href="#secondary-sunbeam" transform="rotate(22.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(67.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(112.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(157.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(202.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(247.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(292.5 128 128)" />
+    <use href="#secondary-sunbeam" transform="rotate(337.5 128 128)" />
+  </g>
+
+  <!-- Primary 8-Pointed Cobalt Sunbeams -->
+  <g>
+    <use href="#primary-sunbeam" transform="rotate(0 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(45 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(90 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(135 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(180 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(225 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(270 128 128)" />
+    <use href="#primary-sunbeam" transform="rotate(315 128 128)" />
+  </g>
+
+  <!-- Radiant Sun Disc with Clean Porcelain Double Rim -->
+  <circle cx="128" cy="128" r="62" fill="url(#sunCore)" stroke="#13335C" stroke-width="3" />
+  <circle cx="128" cy="128" r="54" fill="none" stroke="#2B5B94" stroke-width="1.4" stroke-dasharray="4 4" />
+
+  <!-- Minimal Chinoiserie 4-Petal Blossom Accent in Center -->
+  <g fill="#1D4475">
+    <path d="M128 96 C133 108, 133 116, 128 122 C123 116, 123 108, 128 96 Z" />
+    <path d="M128 160 C133 148, 133 140, 128 134 C123 140, 123 148, 128 160 Z" />
+    <path d="M96 128 C108 123, 116 123, 122 128 C116 133, 108 133, 96 128 Z" />
+    <path d="M160 128 C148 123, 140 123, 134 128 C140 133, 148 133, 160 128 Z" />
+  </g>
+  <circle cx="128" cy="128" r="7.5" fill="#FAF6EE" stroke="#13335C" stroke-width="2" />
+  <circle cx="128" cy="128" r="3" fill="#13335C" />
+</svg>
