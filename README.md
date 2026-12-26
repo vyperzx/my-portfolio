@@ -2,7 +2,7 @@
 
 Editorial PCB-inspired portfolio for Adam Bin Muhammad Zahari, built with React, Vite, and Three.js.
 
-Production URL: `https://adam-zahari.adamzahari0.workers.dev`
+Production URL: `https://adamzahari.pages.dev`
 
 ## Local Development
 
@@ -91,15 +91,14 @@ The check rejects duplicate refs, more than seven featured projects, an `opening
 
 ## Deployment
 
-The site is hosted on Cloudflare Workers as static files, from a private GitHub repository. `wrangler.jsonc` names the Worker and points it at `dist`.
+The site is hosted on Cloudflare Pages, from a private GitHub repository.
 
-Cloudflare build settings:
+Cloudflare Pages settings:
 
-- Worker: `adam-zahari`
+- Project: `adamzahari`
 - Production branch: `main`
 - Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
-- Preview command for other branches: `npx wrangler preview`, which needs the `previews` block in `wrangler.jsonc`
+- Build output directory: `dist`
 - Node version: `22`, read from `.nvmrc`
 - Environment variables: none
 
@@ -107,8 +106,10 @@ Do not commit `dist/` or `node_modules/`.
 
 Every push to `main` updates the live site. Other branches get a preview link.
 
+The earlier address, `https://adam-zahari.adamzahari0.workers.dev`, still works. It is the `adam-zahari` Worker, set up by `wrangler.jsonc`, and it also updates from `main`.
+
 ## Address and Email
 
-- The site uses its free Cloudflare address, `https://adam-zahari.adamzahari0.workers.dev`.
-- To move to a custom domain, add it to the `adam-zahari` Worker in Cloudflare, then change `url` in `src/data/profile.js` and the production URL above.
+- The site uses its free Cloudflare address, `https://adamzahari.pages.dev`.
+- To move to a custom domain, add it to the `adamzahari` Pages project in Cloudflare, then change `url` in `src/data/profile.js` and the production URL above.
 - Contact links use the `email` in `src/data/profile.js`.
