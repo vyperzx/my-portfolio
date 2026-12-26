@@ -1,10 +1,11 @@
 export const profile = {
   name: 'Adam Bin Muhammad Zahari',
   shortName: 'Adam Zahari',
-  role: 'Software, AI and hardware-minded design',
-  tagline: 'I build apps that see, help and sell, routed as cleanly as a well-laid board.',
+  role: 'Web and mobile developer',
+  tagline:
+    'I build websites and mobile apps, from university sites to an AI app that teaches languages from photos.',
   description:
-    'Adam Bin Muhammad Zahari: software, AI and hardware-minded design. Projects across web, mobile, AI and data.',
+    'Adam Bin Muhammad Zahari, web and mobile developer. Projects across web, mobile, AI and data.',
   email: 'adamzahari11@gmail.com',
   url: 'https://adamzahari.dev',
   recognition:
