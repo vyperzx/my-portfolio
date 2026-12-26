@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy, useEffect, useState } from 'react'
+import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/profile.js'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
 import portraitUrl from '../assets/portrait.jpg'
@@ -36,6 +36,24 @@ function readMotionOverride() {
   return null
 }
 
+const PULSE_ROWS = [0, 1, 2, 3, 4]
+
+// Follows the five wires drawn by #pcb-routes.
+function WirePulses() {
+  return (
+    <g className="wire-pulses">
+      {PULSE_ROWS.map((row) => (
+        <path
+          key={row}
+          d={`M0 ${40 + row * 16}h70l40 40h180`}
+          pathLength="1"
+          style={{ animationDelay: `${row * 70}ms` }}
+        />
+      ))}
+    </g>
+  )
+}
+
 function StillFrame() {
   return (
     <div className="por-3d">
@@ -65,6 +83,23 @@ export default function ChipFrame() {
   const [webgl] = useState(supportsWebGL)
   const [motionOverride, setMotionOverride] = useState(readMotionOverride)
   const still = motionOverride === null ? reducedMotion : !motionOverride
+  const [playIntro] = useState(!still)
+  const [seen, setSeen] = useState(false)
+  const frameRef = useRef(null)
+  const powering = playIntro && !still
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setSeen(true)
+        observer.disconnect()
+      },
+      { threshold: 0.35 },
+    )
+    observer.observe(frameRef.current)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     try {
@@ -74,13 +109,17 @@ export default function ChipFrame() {
   }, [motionOverride])
 
   return (
-    <div className="relative max-w-sm mx-auto w-full">
+    <div
+      ref={frameRef}
+      className={`relative max-w-sm mx-auto w-full ${powering && !seen ? 'is-waiting' : ''}`}
+    >
       <svg
         className="absolute hidden md:block lg:hidden xl:block -left-44 top-1/3 w-56"
         viewBox="0 0 300 160"
         aria-hidden="true"
       >
         <use href="#pcb-routes" />
+        {powering ? <WirePulses /> : null}
       </svg>
       <svg
         className="absolute hidden md:block -right-44 top-1/4 w-56"
@@ -89,22 +128,28 @@ export default function ChipFrame() {
         aria-hidden="true"
       >
         <use href="#pcb-routes" />
+        {powering ? <WirePulses /> : null}
       </svg>
-      <div className="chip" role="img" aria-label={`Portrait of ${profile.name}`}>
+      <div className={powering ? 'chip is-powering' : 'chip'} role="img" aria-label={`Portrait of ${profile.name}`}>
         <i className="p1" />
-        {webgl ? (
-          <SceneBoundary fallback={<StillFrame />}>
-            <Suspense fallback={<StillFrame />}>
-              <PortraitStage
-                src={portraitUrl}
-                imageAspect={PORTRAIT_ASPECT}
-                still={still}
-              />
-            </Suspense>
-          </SceneBoundary>
-        ) : (
-          <StillFrame />
-        )}
+        <div className="por-screen">
+          <div className="por-reveal">
+            {webgl ? (
+              <SceneBoundary fallback={<StillFrame />}>
+                <Suspense fallback={<StillFrame />}>
+                  <PortraitStage
+                    src={portraitUrl}
+                    imageAspect={PORTRAIT_ASPECT}
+                    still={still}
+                  />
+                </Suspense>
+              </SceneBoundary>
+            ) : (
+              <StillFrame />
+            )}
+          </div>
+          {powering ? <span className="por-scan" /> : null}
+        </div>
       </div>
       {webgl ? (
         <div className="mt-4 flex justify-center">

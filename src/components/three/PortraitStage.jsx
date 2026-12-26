@@ -7,7 +7,12 @@ import PortraitFallback from './PortraitFallback.jsx'
 
 const MAX_RIPPLES = 3
 const IMAGE_ASPECT = 766 / 1280
-const FOCUS_Y = 0.45
+// Matches object-position: center 45% on .por-photo, so both layers line up.
+const PHOTO_POSITION_Y = 0.45
+// Slightly larger than the frame, so tilting never uncovers the edges.
+const OVERSCAN = 1.06
+const HOVER_TILT = 0.12
+const DRAG_TILT = 0.12
 
 const vertexShader = `
   uniform float uTime;
@@ -30,7 +35,7 @@ const vertexShader = `
     } else {
       span.y = uImageAspect / uPlaneAspect;
     }
-    return (uv - 0.5) * span + vec2(0.5, uFocus);
+    return (uv - 0.5) * span + vec2(0.5, mix(1.0 - span.y * 0.5, span.y * 0.5, uFocus));
   }
 
   void main() {
@@ -39,11 +44,11 @@ const vertexShader = `
     float depth = texture2D(uDepth, vec2(imgUv.x, 1.0 - imgUv.y)).r;
 
     vec3 pos = position;
-    pos.z += (depth - 0.5) * 0.24 * uDepthAmount;
+    pos.z += (depth - 0.5) * 0.08 * uDepthAmount;
 
     vec2 lean = (uMouse - 0.5) * 2.0;
-    pos.x += lean.x * depth * 0.04 * uDepthAmount;
-    pos.y -= lean.y * depth * 0.04 * uDepthAmount;
+    pos.x += lean.x * depth * 0.012 * uDepthAmount;
+    pos.y -= lean.y * depth * 0.012 * uDepthAmount;
 
     float ripple = 0.0;
     for (int i = 0; i < 3; i++) {
@@ -56,12 +61,10 @@ const vertexShader = `
       }
     }
 
-    float dist = distance(uv, uMouse);
-    float hoverRipple = sin(dist * 14.0 - uTime * 3.5) * exp(-dist * 4.5);
-    pos.z += (ripple * 0.18 + hoverRipple * 0.05 * uHover) * uDepthAmount;
+    pos.z += (ripple * 0.06) * uDepthAmount;
 
     vDepth = depth;
-    vRelief = ripple + hoverRipple * uHover;
+    vRelief = ripple;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
   }
 `
@@ -88,7 +91,7 @@ const fragmentShader = `
     } else {
       span.y = uImageAspect / uPlaneAspect;
     }
-    return (uv - 0.5) * span + vec2(0.5, uFocus);
+    return (uv - 0.5) * span + vec2(0.5, mix(1.0 - span.y * 0.5, span.y * 0.5, uFocus));
   }
 
   void main() {
@@ -101,7 +104,7 @@ const fragmentShader = `
     }
 
     vec2 pointer = (uMouse - 0.5) * 2.0;
-    vec2 parallax = pointer * (vDepth - 0.5) * 0.03;
+    vec2 parallax = pointer * (vDepth - 0.5) * 0.012;
     vec2 sampleUv = clamp(imgUv + parallax, 0.002, 0.998);
 
     vec4 tex = texture2D(uTexture, sampleUv);
@@ -215,7 +218,7 @@ export default function PortraitStage({
       uPlaneAspect: { value: 300 / 380 },
       uImageAspect: { value: imageAspectRef.current || IMAGE_ASPECT },
       uDepthAmount: { value: 0 },
-      uFocus: { value: FOCUS_Y },
+      uFocus: { value: PHOTO_POSITION_Y },
       uPaper: { value: new THREE.Color(initialPalette.paper) },
       uRipple: { value: new THREE.Color(initialPalette.ripple) },
       uRipples: {
@@ -254,7 +257,7 @@ export default function PortraitStage({
 
       const viewHeight = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z
       const viewWidth = viewHeight * aspect
-      mesh.scale.set(viewWidth / 1.75, viewHeight / 2.15, 1)
+      mesh.scale.set((viewWidth / 1.75) * OVERSCAN, (viewHeight / 2.15) * OVERSCAN, 1)
       uniforms.uPlaneAspect.value = aspect
       if (!running) renderer.render(scene, camera)
     }
@@ -273,9 +276,9 @@ export default function PortraitStage({
 
       currentRot.x += (targetRot.x - currentRot.x) * 0.07
       currentRot.y += (targetRot.y - currentRot.y) * 0.07
-      mesh.rotation.x = currentRot.x + Math.sin(t * 0.33) * 0.022
-      mesh.rotation.y = currentRot.y + Math.cos(t * 0.27) * 0.03
-      mesh.position.y = Math.sin(t * 0.5) * 0.012
+      mesh.rotation.x = currentRot.x + Math.sin(t * 0.33) * 0.012
+      mesh.rotation.y = currentRot.y + Math.cos(t * 0.27) * 0.016
+      mesh.position.y = Math.sin(t * 0.5) * 0.006
 
       renderer.render(scene, camera)
     }
@@ -333,19 +336,19 @@ export default function PortraitStage({
       if (dragging) {
         targetRot.y = THREE.MathUtils.clamp(
           targetRot.y + (event.clientX - lastDragX) * 0.006,
-          -0.55,
-          0.55,
+          -DRAG_TILT,
+          DRAG_TILT,
         )
         targetRot.x = THREE.MathUtils.clamp(
           targetRot.x + (event.clientY - lastDragY) * 0.006,
-          -0.36,
-          0.36,
+          -DRAG_TILT,
+          DRAG_TILT,
         )
         lastDragX = event.clientX
         lastDragY = event.clientY
       } else {
-        targetRot.y = (nx - 0.5) * 0.34
-        targetRot.x = (ny - 0.5) * 0.28
+        targetRot.y = (nx - 0.5) * HOVER_TILT
+        targetRot.x = (ny - 0.5) * HOVER_TILT
       }
     }
 
@@ -378,8 +381,8 @@ export default function PortraitStage({
         if (container.releasePointerCapture && container.hasPointerCapture?.(event.pointerId)) {
           container.releasePointerCapture(event.pointerId)
         }
-        targetRot.y = (lastPointerNx - 0.5) * 0.34
-        targetRot.x = (lastPointerNy - 0.5) * 0.28
+        targetRot.y = (lastPointerNx - 0.5) * HOVER_TILT
+        targetRot.x = (lastPointerNy - 0.5) * HOVER_TILT
       }
       const rect = container.getBoundingClientRect()
       const outside =

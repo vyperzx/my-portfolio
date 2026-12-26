@@ -860,7 +860,6 @@ h2.d {
   overflow: hidden;
   touch-action: pan-y;
   user-select: none;
-  animation: por-in 0.6s ease both;
 }
 
 .por-3d .por-photo {
@@ -871,6 +870,7 @@ h2.d {
   height: 100%;
   object-fit: cover;
   object-position: center 45%;
+  transform: scale(1.06);
   pointer-events: none;
 }
 
@@ -903,12 +903,109 @@ h2.d {
   touch-action: pan-y;
 }
 
-@keyframes por-in {
+.por-screen {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 24px),
+    var(--g2);
+}
+
+.por-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-bottom: 3px solid var(--red);
+  background: linear-gradient(to top, color-mix(in srgb, var(--red) 30%, transparent), transparent 18%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.wire-pulses path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.14 2;
+  stroke-dashoffset: 0.2;
+  animation: wire-pulse 0.7s cubic-bezier(0.4, 0, 0.7, 1);
+}
+
+/* Runs once per page load, when the portrait is first in view.
+   ChipFrame leaves these classes out when motion is reduced. */
+.is-powering {
+  --scan-delay: 0.85s;
+}
+
+.is-powering::before,
+.is-powering::after {
+  animation: pins-on 0.5s 0.6s ease-out backwards;
+}
+
+.is-powering .por-reveal {
+  animation: por-reveal 1.1s var(--scan-delay) cubic-bezier(0.45, 0, 0.4, 1) backwards;
+}
+
+.is-powering .por-scan {
+  animation: por-scan 1.1s var(--scan-delay) cubic-bezier(0.45, 0, 0.4, 1);
+}
+
+.is-waiting .wire-pulses path,
+.is-waiting .is-powering::before,
+.is-waiting .is-powering::after,
+.is-waiting .por-reveal,
+.is-waiting .por-scan {
+  animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .is-powering {
+    --scan-delay: 0.3s;
+  }
+
+  .is-powering::before,
+  .is-powering::after {
+    animation-delay: 0s;
+  }
+}
+
+@keyframes wire-pulse {
   from {
-    opacity: 0;
+    stroke-dashoffset: 0.14;
   }
   to {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+@keyframes pins-on {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes por-reveal {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes por-scan {
+  from {
     opacity: 1;
+    transform: translateY(-100%);
+  }
+  92% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0);
   }
 }
 
@@ -957,10 +1054,6 @@ h2.d {
   .navlink,
   .themenav button {
     transition: none;
-  }
-
-  .por-3d {
-    animation: none;
   }
 
   .por-3d-mount,
