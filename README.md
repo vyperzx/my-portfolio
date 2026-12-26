@@ -91,20 +91,21 @@ The check rejects duplicate refs, more than seven featured projects, an `opening
 
 ## Deployment
 
-The site is hosted on Cloudflare Pages and uses a private GitHub repository.
+The site is hosted on Cloudflare Workers as static files, from a private GitHub repository. `wrangler.jsonc` names the Worker and points it at `dist`.
 
-Cloudflare Pages settings:
+Cloudflare build settings:
 
+- Worker: `adam-zahari`
 - Production branch: `main`
-- Framework preset: `Vite`
 - Build command: `npm run build`
-- Output directory: `dist`
-- Node version: `22`
+- Deploy command: `npx wrangler deploy`
+- Preview command for other branches: `npx wrangler preview`, which needs the `previews` block in `wrangler.jsonc`
+- Node version: `22`, read from `.nvmrc`
 - Environment variables: none
 
 Do not commit `dist/` or `node_modules/`.
 
-Every push to `main` triggers a new Cloudflare build. Branches create preview deployments.
+Every push to `main` updates the live site. Other branches get a preview link.
 
 ## Domain and Email
 
