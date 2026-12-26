@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { projectFilters, projects } from '../data/projects.js'
+import ImagePreview from './ImagePreview.jsx'
 import ProjectCard from './ProjectCard.jsx'
-import { Reveal } from './ui/Reveal.jsx'
 
 function buildSearchText(project) {
   return [
@@ -28,6 +28,7 @@ const searchIndex = new Map(
 export default function Projects() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('All')
+  const [preview, setPreview] = useState(null)
   const inputRef = useRef(null)
 
   const terms = useMemo(
@@ -63,7 +64,7 @@ export default function Projects() {
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
-      if (event.key !== '/') return
+      if (event.key !== '/' || document.querySelector('dialog[open]')) return
       const target = event.target
       if (target instanceof HTMLElement) {
         if (
@@ -96,12 +97,9 @@ export default function Projects() {
       className="max-w-6xl mx-auto px-6 py-14"
       aria-labelledby="projects-heading"
     >
-      <Reveal as="h2" id="projects-heading" className="d">
+      <h2 id="projects-heading" className="d">
         All projects
-      </Reveal>
-      <p className="mono text-xs mt-2" style={{ color: 'var(--cer)' }}>
-        Search the index by project, tool, organization, or keyword.
-      </p>
+      </h2>
 
       <div className="project-search-panel mt-6">
         <div className="project-search">
@@ -168,10 +166,8 @@ export default function Projects() {
       </div>
 
       <div id="project-results" className="grid md:grid-cols-3 gap-6 mt-8">
-        {filtered.map((project, index) => (
-          <Reveal key={project.ref} delay={index * 70} className="h-full">
-            <ProjectCard project={project} />
-          </Reveal>
+        {filtered.map((project) => (
+          <ProjectCard key={project.ref} project={project} onPreview={setPreview} />
         ))}
         {filtered.length === 0 ? (
           <div className="project-empty">
@@ -189,6 +185,14 @@ export default function Projects() {
           </div>
         ) : null}
       </div>
+
+      {preview ? (
+        <ImagePreview
+          key={preview.ref}
+          project={preview}
+          onClose={() => setPreview((current) => (current === preview ? null : current))}
+        />
+      ) : null}
     </section>
   )
 }

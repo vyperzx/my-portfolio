@@ -1,17 +1,47 @@
 export const projects = [
   {
+    ref: 'U7',
+    title: 'MotheRental',
+    category: 'Web and design',
+    groups: ['Web'],
+    year: '2026',
+    summary: 'A room rental website for single women near LRT Damai.',
+    highlights: [
+      'Built the photo gallery as an embroidery hoop, with pages in English and Bahasa Melayu.',
+      'Made a viewing form that writes the WhatsApp message for the visitor.',
+    ],
+    tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    image: {
+      file: 'motherental.webp',
+      alt: 'MotheRental home page with a stitched cottage in an embroidery hoop',
+    },
+    links: [
+      {
+        label: 'Live site',
+        href: 'https://motherental.vercel.app',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/vyperzx/motherental',
+      },
+    ],
+  },
+  {
     ref: 'U1',
     title: 'Debate Club Website',
     organization: 'Debate Club',
-    category: 'Web · Design',
+    category: 'Web and design',
     groups: ['Web'],
     year: '2026',
     summary: 'A static informational website for a debate club.',
     highlights: [
-      'Designed and developed a static informational website for a debate club.',
-      'Created layouts and interface prototypes in Figma before implementation.',
+      'Designed and developed the site, starting from layouts and interface prototypes in Figma.',
     ],
     tools: ['HTML', 'CSS', 'JavaScript', 'Figma'],
+    image: {
+      file: 'debate-club.webp',
+      alt: 'Debate club home page with questions and answers beside announcements',
+    },
     links: [
       {
         label: 'GitHub',
@@ -22,17 +52,21 @@ export const projects = [
   {
     ref: 'U2',
     title: 'CELPAD Website Revamp',
-    organization: 'IIUM · CELPAD',
-    category: 'Web · Project Management',
+    organization: 'CELPAD, IIUM',
+    category: 'Web and project management',
     groups: ['Web'],
     year: '2026',
     summary:
       "A website redesign for IIUM's Centre for Languages and Pre-University Academic Development.",
     highlights: [
-      'Managed a website redesign project for CELPAD.',
-      "Coordinated project activities and improved the website's structure and user experience.",
+      'Managed the project and coordinated its activities.',
+      "Improved the website's structure and user experience.",
     ],
     tools: ['WordPress'],
+    image: {
+      file: 'celpad.webp',
+      alt: 'CELPAD home page with its navigation and a view of the centre',
+    },
     links: [
       {
         label: 'Official website',
@@ -43,17 +77,21 @@ export const projects = [
   {
     ref: 'U3',
     title: 'CGRC Research Unit Website',
-    organization: 'IIUM · CGRC',
-    category: 'Web · Project Management',
+    organization: 'CGRC, IIUM',
+    category: 'Web and project management',
     groups: ['Web'],
     year: '2026',
     summary:
       "The official website for IIUM's Cybersecurity Governance, Risk and Compliance research unit.",
     highlights: [
-      'Led a team project to develop the official website for the CGRC Research Unit.',
-      'Liaised with the client to gather requirements, coordinated team responsibilities, and ensured timely delivery.',
+      'Led the team, coordinating responsibilities and timely delivery.',
+      'Liaised with the client to gather requirements.',
     ],
     tools: ['WordPress'],
+    image: {
+      file: 'cgrc.webp',
+      alt: 'CGRC research unit home page with a team photo and introduction',
+    },
     links: [
       {
         label: 'Official website',
@@ -65,35 +103,38 @@ export const projects = [
     ref: 'U4',
     title: 'Snaplingo',
     organization: 'Final Year Project',
-    category: 'Mobile · AI',
+    category: 'Mobile and AI',
     groups: ['Mobile', 'AI'],
     year: '2026',
-    summary: 'A mobile language-learning application built with AI and translation tools.',
+    summary:
+      'A mobile language-learning app that turns a photo into a short lesson, using AI and translation tools.',
     highlights: [
-      'Developed a mobile language-learning application as the Final Year Project (FYP).',
       'Awarded 2nd Runner-Up in the Best Overall Category at Innovatex (Semester 2, 2025/2026).',
       'Received the Silver Award for FYP I (BCS) at Innovatex (Semester 2, 2025/2026).',
     ],
-    tools: ['Flutter', 'Firebase', 'Gemini AI', 'Google Translation API', 'Google'],
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/vyperzx/snaplingo',
-      },
-    ],
+    tools: ['Flutter', 'Firebase', 'Gemini AI', 'Google Cloud Vision', 'Google Translation API'],
+    image: {
+      file: 'snaplingo.webp',
+      full: 'snaplingo-full.webp',
+      alt: 'Snaplingo scan result translating a photo of a flower to the Malay word bunga',
+    },
   },
   {
     ref: 'U5',
     title: 'i-Aswaq',
-    category: 'Mobile · Commerce',
+    category: 'Mobile commerce',
     groups: ['Mobile'],
     year: '2026',
     summary: 'A mobile marketplace for browsing, buying, and selling products.',
     highlights: [
-      'Developed a mobile marketplace application for digital buying and selling.',
       'Implemented product listings, user authentication, and product management.',
     ],
     tools: ['Flutter', 'Firebase'],
+    image: {
+      file: 'i-aswaq.webp',
+      full: 'i-aswaq-full.webp',
+      alt: 'i-Aswaq home screen with featured items for sale and their prices',
+    },
     links: [
       {
         label: 'GitHub',
@@ -110,10 +151,13 @@ export const projects = [
     year: '2026',
     summary: 'A database-driven farm monitoring system for managing farm data.',
     highlights: [
-      'Designed and developed a database-driven farm monitoring system.',
-      'Contributed to database design and implementation to support farm data management.',
+      'Contributed to the database design and implementation.',
     ],
-    tools: ['SQLite'],
+    tools: ['Oracle Database'],
+    image: {
+      file: 'farm-monitoring.svg',
+      alt: 'Diagram of the six linked tables in the farm database',
+    },
     links: [
       {
         label: 'GitHub',

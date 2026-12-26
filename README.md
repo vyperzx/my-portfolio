@@ -29,10 +29,10 @@ npm run preview
 Edit `src/data/profile.js`.
 
 - `name` and `shortName` appear in the hero and header.
-- `email` is used by the contact buttons and footer. The production address is `contact@adamzahari.dev`.
+- `email` is used by the contact buttons and footer. The production address is `adamzahari11@gmail.com`.
 - `url` is used for the canonical link and Open Graph metadata.
 - `description` and `tagline` are used in page metadata.
-- `stats` contains the disciplines and status; the project count is derived automatically.
+- `role` is the line under your name, and `recognition` is the awards line at the foot of the hero.
 
 ### Adding or editing a project
 
@@ -43,7 +43,7 @@ Edit `src/data/projects.js` and add one object:
   ref: 'U7',
   title: 'Project Name',
   organization: 'Organization or course',
-  category: 'Web · Design',
+  category: 'Web and design',
   groups: ['Web'],
   year: '2026',
   summary: 'One sentence describing the project.',
@@ -52,6 +52,10 @@ Edit `src/data/projects.js` and add one object:
     'A measurable result, award, or responsibility.',
   ],
   tools: ['React', 'Figma'],
+  image: {
+    file: 'project-name.webp',
+    alt: 'What the image shows',
+  },
   links: [
     {
       label: 'GitHub',
@@ -63,11 +67,13 @@ Edit `src/data/projects.js` and add one object:
 
 Rules:
 
-- `ref` must be unique and use the `U` plus number format.
+- `ref` must be unique and use the `U` plus number format. It identifies the project in code and is not shown on the page.
 - `groups` controls the filter chips. Supported values are currently `Web`, `Mobile`, `AI`, and `Database`.
 - Add a new group to a project and the filter appears automatically.
+- `image.file` is a file in `src/assets/projects/`. Use a 16:10 image, about 1280 x 800. Visitors can click it for a larger preview; add `image.full` to show a different file there, such as a whole phone screen.
 - `organization` is optional; omit it if not relevant.
 - `year` must be a four-digit year.
+- `links` is optional; omit it when there is nothing public to link to.
 - Every link must be a valid `https://` URL.
 - Search, cards, project count, and filters update automatically. Do not edit generated files in `dist/`.
 

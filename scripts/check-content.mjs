@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { profile } from '../src/data/profile.js'
 import { projectFilters, projects } from '../src/data/projects.js'
 
@@ -30,23 +31,9 @@ if (!isHttpsUrl(profile.url)) {
 if (isNonEmptyString(profile.url) && profile.url.endsWith('/')) {
   addError('profile.url must not end with a slash')
 }
-if (!Array.isArray(profile.stats) || profile.stats.length === 0) {
-  addError('profile.stats must contain at least one item')
-} else {
-  const statLabels = new Set()
-  for (const stat of profile.stats) {
-    if (!stat || !isNonEmptyString(stat.label) || !isNonEmptyString(stat.value)) {
-      addError('Each profile stat needs a label and value')
-      continue
-    }
-    if (stat.label.toLowerCase() === 'projects') {
-      addError('profile.stats must not include Projects; the hero derives it')
-    }
-    if (statLabels.has(stat.label)) {
-      addError(`Duplicate profile stat label: ${stat.label}`)
-    }
-    statLabels.add(stat.label)
-  }
+if (!isNonEmptyString(profile.role)) addError('profile.role is required')
+if (!isNonEmptyString(profile.recognition)) {
+  addError('profile.recognition is required')
 }
 
 const projectList = Array.isArray(projects) ? projects : []
@@ -143,9 +130,19 @@ for (const [index, project] of projectList.entries()) {
     }
   }
 
-  if (!Array.isArray(project.links) || project.links.length === 0) {
-    addError(`${label}: links must contain at least one item`)
+  if (!isNonEmptyString(project.image?.file) || !isNonEmptyString(project.image?.alt)) {
+    addError(`${label}: image needs a file and alt text`)
   } else {
+    for (const file of [project.image.file, project.image.full].filter(Boolean)) {
+      if (!existsSync(new URL(`../src/assets/projects/${file}`, import.meta.url))) {
+        addError(`${label}: image ${file} is missing from src/assets/projects`)
+      }
+    }
+  }
+
+  if (project.links !== undefined && !Array.isArray(project.links)) {
+    addError(`${label}: links must be a list when provided`)
+  } else if (project.links) {
     const hrefs = new Set()
     for (const link of project.links) {
       if (!link || typeof link !== 'object') {

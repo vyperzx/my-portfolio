@@ -1,4 +1,4 @@
-﻿import { Component, Suspense, lazy, useEffect, useState } from 'react'
+import { Component, Suspense, lazy, useEffect, useState } from 'react'
 import { profile } from '../data/profile.js'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
 import portraitUrl from '../assets/portrait.jpg'
@@ -90,7 +90,7 @@ export default function ChipFrame() {
       >
         <use href="#pcb-routes" />
       </svg>
-      <div className="chip">
+      <div className="chip" role="img" aria-label={`Portrait of ${profile.name}`}>
         <i className="p1" />
         {webgl ? (
           <SceneBoundary fallback={<StillFrame />}>
@@ -106,21 +106,17 @@ export default function ChipFrame() {
           <StillFrame />
         )}
       </div>
-      <div className="mt-3 flex items-center justify-center gap-3">
-        <p className="mono text-xs" style={{ color: 'var(--red)' }}>
-          {profile.boardRef}
-        </p>
-        {webgl ? (
+      {webgl ? (
+        <div className="mt-4 flex justify-center">
           <button
             type="button"
             className="motion-toggle"
-            aria-pressed={!still}
             onClick={() => setMotionOverride(still)}
           >
-            {still ? 'Enable motion' : 'Reduce motion'}
+            {still ? 'Enable portrait motion' : 'Reduce portrait motion'}
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
     </div>
   )
 }
