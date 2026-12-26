@@ -40,7 +40,8 @@ Edit `src/data/projects.js` and add one object:
 
 ```js
 {
-  ref: 'U7',
+  ref: 'U8',
+  featured: false,
   title: 'Project Name',
   organization: 'Organization or course',
   category: 'Web and design',
@@ -68,14 +69,17 @@ Edit `src/data/projects.js` and add one object:
 Rules:
 
 - `ref` must be unique and use the `U` plus number format. It identifies the project in code and is not shown on the page.
+- The board shows up to seven projects. With seven or fewer, all of them are on it.
+- With eight or more, projects marked `featured: true` take the board places first, then the others in file order. The rest go in the "More projects" list below, and open in the same panel. At most seven can be featured, so set another to `featured: false` to swap one in.
+- Board order follows the file order. `openingRef` at the top of the file is the project the board opens on.
 - `groups` controls the filter chips. Supported values are currently `Web`, `Mobile`, `AI`, and `Database`.
 - Add a new group to a project and the filter appears automatically.
-- `image.file` is a file in `src/assets/projects/`. Use a 16:10 image, about 1280 x 800. Visitors can click it for a larger preview; add `image.full` to show a different file there, such as a whole phone screen.
+- `image.file` is a file in `src/assets/projects/`. Use a 16:10 image, about 1280 x 800. Visitors can click it for a larger preview; for a mobile app, add `image.full` with a whole portrait phone screen, which the board shows in a phone frame.
 - `organization` is optional; omit it if not relevant.
 - `year` must be a four-digit year.
 - `links` is optional; omit it when there is nothing public to link to.
 - Every link must be a valid `https://` URL.
-- Search, cards, project count, and filters update automatically. Do not edit generated files in `dist/`.
+- Search, the board, the list, project count, and filters update automatically. Do not edit generated files in `dist/`.
 
 ### Content validation
 
@@ -83,7 +87,7 @@ Rules:
 npm run check:content
 ```
 
-The check rejects duplicate refs, missing required fields, invalid URLs, missing filter groups, and placeholder email addresses.
+The check rejects duplicate refs, more than seven featured projects, an `openingRef` that matches no project, missing required fields, invalid URLs, missing filter groups, and placeholder email addresses.
 
 ## Deployment
 

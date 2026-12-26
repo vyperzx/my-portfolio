@@ -15,6 +15,7 @@
   --red: #9e2a22;
   --seal-ink: #fcfbf7;
   --scrim: #0c1017;
+  --paper: #efe9dc;
   --ink: #161a22;
   --muted: #4a5260;
   --line: rgba(19, 68, 120, 0.35);
@@ -169,15 +170,6 @@ body {
   text-wrap: balance;
 }
 
-.card {
-  position: relative;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 1.6rem;
-  transition: background-color 0.22s ease, border-color 0.22s ease;
-}
-
 .pill {
   font: 500 13px/1.5 var(--font-sans);
   border: 1px solid var(--line);
@@ -188,15 +180,21 @@ body {
   transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 
-.project-search-panel {
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--card) 72%, transparent);
-  transition: background-color 0.22s ease, border-color 0.22s ease;
+.project-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.project-toolbar .project-count {
+  flex: 1;
+  min-width: 110px;
+  padding-top: 0.6em;
 }
 
 .project-search {
+  width: 280px;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -318,28 +316,6 @@ body {
   color: var(--muted);
 }
 
-.project-shot {
-  display: block;
-  width: 100%;
-  padding: 0;
-  cursor: zoom-in;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: var(--g2);
-}
-
-.project-shot:hover {
-  border-color: var(--blue);
-}
-
-.project-shot:focus-visible {
-  outline: 2px solid var(--red);
-  outline-offset: 2px;
-}
-
 .image-preview {
   max-width: none;
   max-height: none;
@@ -389,12 +365,326 @@ html:has(.image-preview[open]) {
   overflow: hidden;
 }
 
-.project-shot img {
-  display: block;
+.board {
+  display: flex;
+  flex-direction: column;
+}
+
+.board-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  min-height: 430px;
+  margin-inline: 10px;
+  border: 2px solid var(--blue);
+  border-radius: 4px;
+  background: var(--card);
+  scroll-margin-top: 84px;
+}
+
+.board-stage::before,
+.board-stage::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  width: 9px;
+  background: repeating-linear-gradient(to bottom, var(--blue) 0 7px, transparent 7px 18px);
+}
+
+.board-stage::before {
+  left: -11px;
+}
+
+.board-stage::after {
+  right: -11px;
+}
+
+.board-shot {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--g2);
+  cursor: zoom-in;
+}
+
+.board-stage:focus-visible,
+.board-shot:focus-visible,
+.board-chip:focus-visible,
+.more-projects button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.board-shot:focus-visible {
+  outline-offset: -4px;
+}
+
+.board-picture {
+  position: absolute;
+  inset: 0;
+  background: var(--g2);
+}
+
+.board-picture img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top;
+  object-position: left top;
+}
+
+.board-picture .is-diagram {
+  object-fit: contain;
+  object-position: center;
+  background: var(--paper);
+}
+
+.board-picture .is-phone {
+  inset: 28px 0 auto;
+  width: min(300px, 64%);
+  height: auto;
+  margin-inline: auto;
+  border: 6px solid var(--scrim);
+  border-radius: 28px;
+}
+
+.board-text {
+  padding: 24px;
+}
+
+.board-wires {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.board-wires path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.board-wires .is-lit {
+  stroke: var(--red);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+
+.board-wires circle {
+  fill: var(--ground);
+  stroke: var(--blue);
+  stroke-width: 2;
+}
+
+.board-wires .is-on circle {
+  fill: var(--red);
+  stroke: var(--red);
+}
+
+.board-chips {
+  display: grid;
+  justify-content: center;
+}
+
+.board-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
+}
+
+.board-chip img,
+.more-projects img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: left top;
+  border-radius: 2px;
+  background: var(--g2);
+}
+
+.board-chip span {
+  font: 600 14px/1.25 var(--font-display);
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+
+.board-chip:hover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
+}
+
+.board-chip[aria-current] {
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.board-chip:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+  transform: none;
+  cursor: not-allowed;
+}
+
+.board-chip:disabled span {
+  color: var(--muted);
+}
+
+.board-chip:disabled img {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+.more-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 0 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-projects li {
+  border-top: 1px solid var(--line);
+}
+
+.more-projects button {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.more-projects button:hover,
+.more-projects button[aria-current] {
+  background: var(--g2);
+}
+
+.more-projects strong {
+  display: block;
+  font: 600 17px/1.25 var(--font-display);
+  color: var(--blue);
+}
+
+.more-meta {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board-wires .is-lit {
+    animation: wire-run 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .board-picture.is-arriving {
+    animation: picture-arrive 0.5s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .board-details.is-arriving {
+    animation: details-arrive 0.28s 0.1s ease-out backwards;
+  }
+}
+
+@keyframes wire-run {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes picture-arrive {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes details-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 1151px) {
+  .project-search {
+    width: 100%;
+  }
+
+  .board-stage {
+    min-height: 450px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .board-wires {
+    display: none;
+  }
+
+  .board-chips {
+    position: relative;
+    order: -1;
+    display: flex;
+    justify-content: flex-start;
+    margin: 0 -24px 12px;
+    padding: 6px 24px 10px;
+    overflow-x: auto;
+  }
+
+  .board-chip {
+    flex: 0 0 116px;
+  }
+
+  .board-stage {
+    margin-inline: 0;
+  }
+
+  .board-stage::before,
+  .board-stage::after {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .board-stage {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .board-shot {
+    aspect-ratio: 16 / 11;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .board-shot:has(.is-phone) {
+    aspect-ratio: 1;
+  }
+
+  .board-text {
+    padding: 20px;
+  }
 }
 
 .project-highlights {
@@ -443,7 +733,6 @@ html:has(.image-preview[open]) {
 }
 
 .project-empty {
-  grid-column: 1 / -1;
   padding: 2rem;
   border: 1px dashed var(--line);
   border-radius: 6px;
@@ -644,7 +933,10 @@ h2.d {
   outline-offset: 2px;
 }
 
-#p1,
+#p1 {
+  scroll-margin-top: 24px;
+}
+
 #contact {
   scroll-margin-top: 84px;
 }
@@ -658,7 +950,6 @@ h2.d {
 @media (prefers-reduced-motion: reduce) {
   .app,
   .hd,
-  .card,
   .band,
   .chip,
   .pill,
@@ -674,7 +965,8 @@ h2.d {
 
   .por-3d-mount,
   .motion-toggle,
-  .project-search-panel,
+  .board-chip,
+  .more-projects button,
   .project-search,
   .search-clear,
   .filter-chip,

@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs'
 import { profile } from '../src/data/profile.js'
-import { projectFilters, projects } from '../src/data/projects.js'
+import { openingRef, projectFilters, projects } from '../src/data/projects.js'
+import { BOARD_LIMIT } from '../src/lib/boardProjects.js'
 
 const errors = []
 const addError = (message) => errors.push(message)
@@ -79,6 +80,10 @@ for (const [index, project] of projectList.entries()) {
       addError(`${label}: title must be unique`)
     }
     projectTitles.add(project.title)
+  }
+
+  if (project.featured !== undefined && typeof project.featured !== 'boolean') {
+    addError(`${label}: featured must be true or false when provided`)
   }
 
   if (project.organization !== undefined && !isNonEmptyString(project.organization)) {
@@ -160,6 +165,14 @@ for (const [index, project] of projectList.entries()) {
       hrefs.add(link.href)
     }
   }
+}
+
+const featuredCount = projectList.filter((project) => project?.featured === true).length
+if (featuredCount > BOARD_LIMIT) {
+  addError(`only ${BOARD_LIMIT} projects fit on the board, but ${featuredCount} are featured`)
+}
+if (!projectRefs.has(openingRef)) {
+  addError(`openingRef ${openingRef} does not match any project`)
 }
 
 const projectGroups = new Set(

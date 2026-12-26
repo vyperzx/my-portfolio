@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { projectFilters, projects } from '../data/projects.js'
+import { openingRef, projectFilters, projects } from '../data/projects.js'
+import { splitProjects } from '../lib/boardProjects.js'
 import ImagePreview from './ImagePreview.jsx'
-import ProjectCard from './ProjectCard.jsx'
+import ProjectBoard from './ProjectBoard.jsx'
 
 function buildSearchText(project) {
   return [
@@ -25,7 +26,12 @@ const searchIndex = new Map(
   projects.map((project) => [project.ref, buildSearchText(project)]),
 )
 
+const { board, more } = splitProjects(projects)
+const displayOrder = [...board, ...more]
+const openingProject = projects.find((project) => project.ref === openingRef) ?? board[0]
+
 export default function Projects() {
+  const [selected, setSelected] = useState(openingProject)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('All')
   const [preview, setPreview] = useState(null)
@@ -38,7 +44,7 @@ export default function Projects() {
 
   const filtered = useMemo(
     () =>
-      projects.filter((project) => {
+      displayOrder.filter((project) => {
         if (filter !== 'All' && !project.groups.includes(filter)) return false
         if (!terms.length) return true
         const text = searchIndex.get(project.ref) ?? ''
@@ -46,6 +52,8 @@ export default function Projects() {
       }),
     [filter, terms],
   )
+
+  const active = filtered.includes(selected) ? selected : filtered[0]
 
   const trimmedQuery = query.trim()
   const hasFilters = Boolean(trimmedQuery) || filter !== 'All'
@@ -97,11 +105,35 @@ export default function Projects() {
       className="max-w-6xl mx-auto px-6 py-14"
       aria-labelledby="projects-heading"
     >
-      <h2 id="projects-heading" className="d">
-        All projects
-      </h2>
-
-      <div className="project-search-panel mt-6">
+      <div className="project-toolbar">
+        <h2 id="projects-heading" className="d">
+          All projects
+        </h2>
+        <p
+          id="project-results-status"
+          className="project-count"
+          role="status"
+          aria-live="polite"
+        >
+          {resultLabel}
+        </p>
+        <div
+          className="project-filters"
+          role="group"
+          aria-label="Filter projects by discipline"
+        >
+          {projectFilters.map((option) => (
+            <button
+              key={option}
+              type="button"
+              className="filter-chip"
+              aria-pressed={filter === option}
+              onClick={() => setFilter(option)}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
         <div className="project-search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="5.5" />
@@ -135,41 +167,19 @@ export default function Projects() {
             </span>
           )}
         </div>
-
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-          <div
-            className="project-filters"
-            role="group"
-            aria-label="Filter projects by discipline"
-          >
-            {projectFilters.map((option) => (
-              <button
-                key={option}
-                type="button"
-                className="filter-chip"
-                aria-pressed={filter === option}
-                onClick={() => setFilter(option)}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
-          <p
-            id="project-results-status"
-            className="project-count"
-            role="status"
-            aria-live="polite"
-          >
-            {resultLabel}
-          </p>
-        </div>
       </div>
 
-      <div id="project-results" className="grid md:grid-cols-3 gap-6 mt-8">
-        {filtered.map((project) => (
-          <ProjectCard key={project.ref} project={project} onPreview={setPreview} />
-        ))}
-        {filtered.length === 0 ? (
+      <div id="project-results" className="mt-6">
+        {active ? (
+          <ProjectBoard
+            board={board}
+            more={more}
+            matches={new Set(filtered)}
+            active={active}
+            onSelect={setSelected}
+            onPreview={setPreview}
+          />
+        ) : (
           <div className="project-empty">
             <p className="d text-2xl font-bold">No projects found</p>
             <p className="mt-2 text-sm">
@@ -183,7 +193,7 @@ export default function Projects() {
               Clear search
             </button>
           </div>
-        ) : null}
+        )}
       </div>
 
       {preview ? (

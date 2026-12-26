@@ -1,6 +1,10 @@
+// The project the board opens on.
+export const openingRef = 'U4'
+
 export const projects = [
   {
     ref: 'U7',
+    featured: true,
     title: 'MotheRental',
     category: 'Web and design',
     groups: ['Web'],
@@ -28,6 +32,7 @@ export const projects = [
   },
   {
     ref: 'U1',
+    featured: true,
     title: 'Debate Club Website',
     organization: 'Debate Club',
     category: 'Web and design',
@@ -51,6 +56,7 @@ export const projects = [
   },
   {
     ref: 'U2',
+    featured: true,
     title: 'CELPAD Website Revamp',
     organization: 'CELPAD, IIUM',
     category: 'Web and project management',
@@ -75,7 +81,29 @@ export const projects = [
     ],
   },
   {
+    ref: 'U4',
+    featured: true,
+    title: 'Snaplingo',
+    organization: 'Final Year Project',
+    category: 'Mobile and AI',
+    groups: ['Mobile', 'AI'],
+    year: '2026',
+    summary:
+      'A mobile language-learning app that turns a photo into a short lesson, using AI and translation tools.',
+    highlights: [
+      'Awarded 2nd Runner-Up in the Best Overall Category at Innovatex (Semester 2, 2025/2026).',
+      'Received the Silver Award for FYP I (BCS) at Innovatex (Semester 2, 2025/2026).',
+    ],
+    tools: ['Flutter', 'Firebase', 'Gemini AI', 'Google Cloud Vision', 'Google Translation API'],
+    image: {
+      file: 'snaplingo.webp',
+      full: 'snaplingo-full.webp',
+      alt: 'Snaplingo scan result translating a photo of a flower to the Malay word bunga',
+    },
+  },
+  {
     ref: 'U3',
+    featured: true,
     title: 'CGRC Research Unit Website',
     organization: 'CGRC, IIUM',
     category: 'Web and project management',
@@ -100,27 +128,8 @@ export const projects = [
     ],
   },
   {
-    ref: 'U4',
-    title: 'Snaplingo',
-    organization: 'Final Year Project',
-    category: 'Mobile and AI',
-    groups: ['Mobile', 'AI'],
-    year: '2026',
-    summary:
-      'A mobile language-learning app that turns a photo into a short lesson, using AI and translation tools.',
-    highlights: [
-      'Awarded 2nd Runner-Up in the Best Overall Category at Innovatex (Semester 2, 2025/2026).',
-      'Received the Silver Award for FYP I (BCS) at Innovatex (Semester 2, 2025/2026).',
-    ],
-    tools: ['Flutter', 'Firebase', 'Gemini AI', 'Google Cloud Vision', 'Google Translation API'],
-    image: {
-      file: 'snaplingo.webp',
-      full: 'snaplingo-full.webp',
-      alt: 'Snaplingo scan result translating a photo of a flower to the Malay word bunga',
-    },
-  },
-  {
     ref: 'U5',
+    featured: true,
     title: 'i-Aswaq',
     category: 'Mobile commerce',
     groups: ['Mobile'],
@@ -144,6 +153,7 @@ export const projects = [
   },
   {
     ref: 'U6',
+    featured: true,
     title: 'Farm Monitoring System',
     organization: 'Database Programming course',
     category: 'Database',

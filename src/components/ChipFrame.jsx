@@ -76,7 +76,7 @@ export default function ChipFrame() {
   return (
     <div className="relative max-w-sm mx-auto w-full">
       <svg
-        className="absolute hidden md:block -left-44 top-1/3 w-56"
+        className="absolute hidden md:block lg:hidden xl:block -left-44 top-1/3 w-56"
         viewBox="0 0 300 160"
         aria-hidden="true"
       >
