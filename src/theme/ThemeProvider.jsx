@@ -1,13 +1,17 @@
 ﻿import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ThemeContext } from './context.js'
 
+// Only a theme the visitor picks is saved. The old 'theme' key was written on
+// every visit, so it is ignored.
+const THEME_KEY = 'theme-choice'
+
 function readInitialTheme() {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
   try {
-    const stored = window.localStorage.getItem('theme')
+    const stored = window.localStorage.getItem(THEME_KEY)
     if (stored === 'dark' || stored === 'light') return stored
   } catch {}
-  return 'light'
+  return 'dark'
 }
 
 export function ThemeProvider({ children }) {
@@ -19,13 +23,14 @@ export function ThemeProvider({ children }) {
     root.style.colorScheme = theme
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C1017' : '#F7F3EA')
-    try {
-      window.localStorage.setItem('theme', theme)
-    } catch {}
   }, [theme])
 
   const setTheme = useCallback((next) => {
-    setThemeState(next === 'dark' ? 'dark' : 'light')
+    const choice = next === 'dark' ? 'dark' : 'light'
+    setThemeState(choice)
+    try {
+      window.localStorage.setItem(THEME_KEY, choice)
+    } catch {}
   }, [])
 
   const value = useMemo(

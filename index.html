@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark" style="color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,12 +17,12 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Portrait of __SITE_NAME__ framed as a computer chip, with circuit wires" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#F7F3EA" />
+    <meta name="theme-color" content="#0C1017" />
     <script>
       ;(function () {
         try {
-          var stored = localStorage.getItem('theme')
-          var theme = stored === 'dark' || stored === 'light' ? stored : 'light'
+          var stored = localStorage.getItem('theme-choice')
+          var theme = stored === 'dark' || stored === 'light' ? stored : 'dark'
           document.documentElement.setAttribute('data-theme', theme)
           document.documentElement.style.colorScheme = theme
           var meta = document.querySelector('meta[name="theme-color"]')
