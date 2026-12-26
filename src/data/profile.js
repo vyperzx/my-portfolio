@@ -7,7 +7,7 @@ export const profile = {
   description:
     'Adam Bin Muhammad Zahari, web and mobile developer. Projects across web, mobile, AI and data.',
   email: 'adamzahari11@gmail.com',
-  url: 'https://adamzahari.dev',
+  url: 'https://adam-zahari.adamzahari0.workers.dev',
   recognition:
     'Snaplingo, my final year project, won a Silver Award and 2nd Runner-Up in Best Overall at Innovatex (Semester 2, 2025/2026).',
 }

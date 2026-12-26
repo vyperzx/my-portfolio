@@ -2,7 +2,7 @@
 
 Editorial PCB-inspired portfolio for Adam Bin Muhammad Zahari, built with React, Vite, and Three.js.
 
-Production URL: `https://adamzahari.dev`
+Production URL: `https://adam-zahari.adamzahari0.workers.dev`
 
 ## Local Development
 
@@ -107,9 +107,8 @@ Do not commit `dist/` or `node_modules/`.
 
 Every push to `main` updates the live site. Other branches get a preview link.
 
-## Domain and Email
+## Address and Email
 
-- Domain: `adamzahari.dev`, registered through Cloudflare Registrar.
-- `www.adamzahari.dev` redirects permanently to `https://adamzahari.dev`.
-- `contact@adamzahari.dev` is receive-only through Cloudflare Email Routing and forwards to Adam's existing inbox.
-- Replies are sent from the destination inbox, not from `contact@adamzahari.dev`.
+- The site uses its free Cloudflare address, `https://adam-zahari.adamzahari0.workers.dev`.
+- To move to a custom domain, add it to the `adam-zahari` Worker in Cloudflare, then change `url` in `src/data/profile.js` and the production URL above.
+- Contact links use the `email` in `src/data/profile.js`.
