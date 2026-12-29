@@ -50,8 +50,8 @@ export const projects = [
     },
     links: [
       {
-        label: 'Live site',
-        href: 'https://sejenak.raikan.workers.dev/w/8BJ3AuhxNm67',
+        label: 'Live demo',
+        href: 'https://sejenak.raikan.workers.dev/w/OWHrFuXznpGT',
       },
     ],
   },

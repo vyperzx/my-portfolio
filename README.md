@@ -29,7 +29,7 @@ npm run preview
 Edit `src/data/profile.js`.
 
 - `name` and `shortName` appear in the hero and header.
-- `email` is used by the contact buttons and footer. The production address is `adamzahari11@gmail.com`.
+- `email` is used by the contact buttons and footer. The production address is `adamzahari0@gmail.com`.
 - `url` is used for the canonical link and Open Graph metadata.
 - `description` and `tagline` are used in page metadata.
 - `role` is the line under your name, and `recognition` is the awards line at the foot of the hero.
